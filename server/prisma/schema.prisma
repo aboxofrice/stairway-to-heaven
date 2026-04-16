@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  name         String
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  categories    Category[]
+  beneficiaries Beneficiary[]
+  items         Item[]
+
+  @@map("users")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items Item[]
+
+  @@unique([userId, name])
+  @@map("categories")
+}
+
+model Beneficiary {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  name         String
+  relationship String?
+  contactInfo  String?  @map("contact_info")
+  notes        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items Item[]
+
+  @@map("beneficiaries")
+}
+
+model Item {
+  id             String    @id @default(cuid())
+  userId         String    @map("user_id")
+  categoryId     String?   @map("category_id")
+  beneficiaryId  String?   @map("beneficiary_id")
+  name           String
+  description    String?
+  estimatedValue Decimal?  @map("estimated_value") @db.Decimal(10, 2)
+  purchaseDate   DateTime? @map("purchase_date")
+  serialNumber   String?   @map("serial_number")
+  location       String?
+  condition      String?
+  notes          String?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    Category?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id], onDelete: SetNull)
+  photos      ItemPhoto[]
+
+  @@map("items")
+}
+
+model ItemPhoto {
+  id         String   @id @default(cuid())
+  itemId     String   @map("item_id")
+  filePath   String   @map("file_path")
+  filename   String
+  uploadedAt DateTime @default(now()) @map("uploaded_at")
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("item_photos")
+}
