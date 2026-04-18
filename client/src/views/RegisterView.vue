@@ -52,6 +52,10 @@ async function handleSubmit() {
         </p>
       </div>
 
+      <div class="bg-yellow-50 border border-yellow-300 text-yellow-800 px-4 py-3 rounded text-sm">
+        <strong>Demo only:</strong> This is a proof-of-concept. Passwords and data are not secured to production standards — do not use a real password or enter sensitive information.
+      </div>
+
       <form class="mt-8 space-y-6" @submit.prevent="handleSubmit">
         <div v-if="localError || authStore.error" class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded">
           {{ localError || authStore.error }}
