@@ -66,14 +66,14 @@ onMounted(() => {
     <!-- Header -->
     <div class="mb-6 flex justify-between items-center">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Beneficiaries</h1>
-        <p class="text-gray-500">{{ beneficiariesStore.beneficiaries.length }} beneficiaries</p>
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Beneficiaries</h1>
+        <p class="text-gray-600 mt-1">{{ beneficiariesStore.beneficiaries.length }} beneficiaries</p>
       </div>
       <button
         @click="openCreateModal"
-        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
+        class="inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
       >
-        Add Beneficiary
+        + Add beneficiary
       </button>
     </div>
 
@@ -83,10 +83,10 @@ onMounted(() => {
     </div>
 
     <!-- Empty state -->
-    <div v-else-if="beneficiariesStore.beneficiaries.length === 0" class="text-center py-12 bg-white rounded-lg shadow">
-      <p class="text-gray-500 mb-4">No beneficiaries yet</p>
-      <button @click="openCreateModal" class="text-indigo-600 hover:text-indigo-500">
-        Add your first beneficiary
+    <div v-else-if="beneficiariesStore.beneficiaries.length === 0" class="text-center py-16 bg-white rounded-xl border border-gray-200 shadow-card">
+      <p class="text-gray-700 font-semibold mb-2">No beneficiaries yet</p>
+      <button @click="openCreateModal" class="text-indigo-600 hover:text-indigo-700 text-sm font-semibold">
+        Add your first beneficiary →
       </button>
     </div>
 
@@ -95,16 +95,16 @@ onMounted(() => {
       <div
         v-for="beneficiary in beneficiariesStore.beneficiaries"
         :key="beneficiary.id"
-        class="bg-white rounded-lg shadow p-4"
+        class="bg-white rounded-xl border border-gray-200 shadow-card p-5 hover:shadow-card-hover hover:border-indigo-200 transition-all"
       >
-        <div class="flex justify-between items-start mb-2">
+        <div class="flex justify-between items-start mb-2 gap-2">
           <div>
             <h3 class="font-semibold text-gray-900">{{ beneficiary.name }}</h3>
             <p v-if="beneficiary.relationship" class="text-sm text-gray-500">
               {{ beneficiary.relationship }}
             </p>
           </div>
-          <span class="text-sm text-indigo-600">
+          <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full whitespace-nowrap">
             {{ beneficiary._count?.items || 0 }} items
           </span>
         </div>
@@ -117,11 +117,11 @@ onMounted(() => {
           {{ beneficiary.notes }}
         </p>
 
-        <div class="flex justify-end gap-2 pt-3 border-t">
-          <button @click="openEditModal(beneficiary)" class="text-sm text-gray-600 hover:text-gray-900">
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button @click="openEditModal(beneficiary)" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-colors">
             Edit
           </button>
-          <button @click="handleDelete(beneficiary.id)" class="text-sm text-red-600 hover:text-red-900">
+          <button @click="handleDelete(beneficiary.id)" class="text-sm font-semibold text-gray-600 hover:text-red-600 transition-colors">
             Delete
           </button>
         </div>
@@ -129,15 +129,15 @@ onMounted(() => {
     </div>
 
     <!-- Modal -->
-    <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">
-          {{ editingBeneficiary ? 'Edit Beneficiary' : 'Add Beneficiary' }}
+    <div v-if="showModal" class="fixed inset-0 bg-gray-900/50 flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-xl shadow-card-hover p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold text-gray-900 tracking-tight mb-4">
+          {{ editingBeneficiary ? 'Edit beneficiary' : 'Add beneficiary' }}
         </h2>
 
         <form @submit.prevent="handleSubmit" class="space-y-4">
           <div>
-            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">
               Name <span class="text-red-500">*</span>
             </label>
             <input
@@ -145,46 +145,46 @@ onMounted(() => {
               v-model="form.name"
               type="text"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
               placeholder="Enter name"
             />
           </div>
 
           <div>
-            <label for="relationship" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="relationship" class="block text-sm font-semibold text-gray-700 mb-1">
               Relationship
             </label>
             <input
               id="relationship"
               v-model="form.relationship"
               type="text"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
               placeholder="e.g., Son, Daughter, Spouse"
             />
           </div>
 
           <div>
-            <label for="contactInfo" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="contactInfo" class="block text-sm font-semibold text-gray-700 mb-1">
               Contact Info
             </label>
             <input
               id="contactInfo"
               v-model="form.contactInfo"
               type="text"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
               placeholder="Email or phone"
             />
           </div>
 
           <div>
-            <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="notes" class="block text-sm font-semibold text-gray-700 mb-1">
               Notes
             </label>
             <textarea
               id="notes"
               v-model="form.notes"
               rows="2"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
               placeholder="Additional notes..."
             ></textarea>
           </div>
@@ -193,14 +193,14 @@ onMounted(() => {
             <button
               type="button"
               @click="closeModal"
-              class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+              class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               :disabled="beneficiariesStore.loading"
-              class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50"
+              class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50"
             >
               {{ beneficiariesStore.loading ? 'Saving...' : 'Save' }}
             </button>

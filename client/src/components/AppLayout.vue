@@ -12,44 +12,44 @@ function handleLogout() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen">
     <!-- Header -->
-    <header class="bg-white shadow">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div class="flex justify-between items-center">
-          <div class="flex items-center gap-8">
-            <RouterLink to="/dashboard" class="text-xl font-bold text-gray-900">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center gap-10">
+            <RouterLink to="/dashboard" class="text-xl font-bold text-indigo-600 tracking-tight">
               Stairway to Heaven
             </RouterLink>
-            <nav class="hidden md:flex gap-6">
+            <nav class="hidden md:flex gap-1">
               <RouterLink
                 to="/items"
-                class="text-gray-600 hover:text-gray-900"
-                active-class="text-indigo-600 font-medium"
+                class="px-3 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-md hover:bg-gray-50 transition-colors"
+                active-class="!text-indigo-600 !bg-indigo-50"
               >
                 Items
               </RouterLink>
               <RouterLink
                 to="/categories"
-                class="text-gray-600 hover:text-gray-900"
-                active-class="text-indigo-600 font-medium"
+                class="px-3 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-md hover:bg-gray-50 transition-colors"
+                active-class="!text-indigo-600 !bg-indigo-50"
               >
                 Categories
               </RouterLink>
               <RouterLink
                 to="/beneficiaries"
-                class="text-gray-600 hover:text-gray-900"
-                active-class="text-indigo-600 font-medium"
+                class="px-3 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-md hover:bg-gray-50 transition-colors"
+                active-class="!text-indigo-600 !bg-indigo-50"
               >
                 Beneficiaries
               </RouterLink>
             </nav>
           </div>
           <div class="flex items-center gap-4">
-            <span class="text-gray-600 text-sm">{{ authStore.user?.name }}</span>
+            <span class="text-gray-700 text-sm font-medium hidden sm:inline">{{ authStore.user?.name }}</span>
             <button
               @click="handleLogout"
-              class="text-sm text-gray-500 hover:text-gray-700"
+              class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-colors"
             >
               Logout
             </button>
@@ -59,7 +59,7 @@ function handleLogout() {
     </header>
 
     <!-- Main content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <slot></slot>
     </main>
   </div>

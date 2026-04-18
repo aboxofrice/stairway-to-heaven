@@ -56,14 +56,14 @@ onMounted(() => {
     <!-- Header -->
     <div class="mb-6 flex justify-between items-center">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Categories</h1>
-        <p class="text-gray-500">{{ categoriesStore.categories.length }} categories</p>
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Categories</h1>
+        <p class="text-gray-600 mt-1">{{ categoriesStore.categories.length }} categories</p>
       </div>
       <button
         @click="openCreateModal"
-        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
+        class="inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
       >
-        Add Category
+        + Add category
       </button>
     </div>
 
@@ -73,36 +73,36 @@ onMounted(() => {
     </div>
 
     <!-- Empty state -->
-    <div v-else-if="categoriesStore.categories.length === 0" class="text-center py-12 bg-white rounded-lg shadow">
-      <p class="text-gray-500 mb-4">No categories yet</p>
-      <button @click="openCreateModal" class="text-indigo-600 hover:text-indigo-500">
-        Add your first category
+    <div v-else-if="categoriesStore.categories.length === 0" class="text-center py-16 bg-white rounded-xl border border-gray-200 shadow-card">
+      <p class="text-gray-700 font-semibold mb-2">No categories yet</p>
+      <button @click="openCreateModal" class="text-indigo-600 hover:text-indigo-700 text-sm font-semibold">
+        Add your first category →
       </button>
     </div>
 
     <!-- Categories list -->
-    <div v-else class="bg-white rounded-lg shadow overflow-hidden">
+    <div v-else class="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Items</th>
+            <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200">
-          <tr v-for="category in categoriesStore.categories" :key="category.id">
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+        <tbody class="bg-white divide-y divide-gray-100">
+          <tr v-for="category in categoriesStore.categories" :key="category.id" class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
               {{ category.name }}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
               {{ category._count?.items || 0 }}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-              <button @click="openEditModal(category)" class="text-indigo-600 hover:text-indigo-900 mr-4">
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-semibold">
+              <button @click="openEditModal(category)" class="text-gray-600 hover:text-indigo-600 transition-colors mr-4">
                 Edit
               </button>
-              <button @click="handleDelete(category.id)" class="text-red-600 hover:text-red-900">
+              <button @click="handleDelete(category.id)" class="text-gray-600 hover:text-red-600 transition-colors">
                 Delete
               </button>
             </td>
@@ -112,15 +112,15 @@ onMounted(() => {
     </div>
 
     <!-- Modal -->
-    <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">
-          {{ editingCategory ? 'Edit Category' : 'Add Category' }}
+    <div v-if="showModal" class="fixed inset-0 bg-gray-900/50 flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-xl shadow-card-hover p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold text-gray-900 tracking-tight mb-4">
+          {{ editingCategory ? 'Edit category' : 'Add category' }}
         </h2>
 
         <form @submit.prevent="handleSubmit">
           <div class="mb-4">
-            <label for="categoryName" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="categoryName" class="block text-sm font-semibold text-gray-700 mb-1">
               Name
             </label>
             <input
@@ -128,7 +128,7 @@ onMounted(() => {
               v-model="categoryName"
               type="text"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
               placeholder="Enter category name"
             />
           </div>
@@ -137,14 +137,14 @@ onMounted(() => {
             <button
               type="button"
               @click="closeModal"
-              class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+              class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               :disabled="categoriesStore.loading"
-              class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50"
+              class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50"
             >
               {{ categoriesStore.loading ? 'Saving...' : 'Save' }}
             </button>

@@ -57,7 +57,7 @@ async function handleDelete(photoId: string) {
 
 <template>
   <div>
-    <div v-if="error" class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-4">
+    <div v-if="error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
       {{ error }}
     </div>
 
@@ -88,7 +88,7 @@ async function handleDelete(photoId: string) {
     <!-- Upload area -->
     <div
       @click="triggerUpload"
-      class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-indigo-500 transition-colors"
+      class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/30 transition-colors"
       :class="{ 'opacity-50 pointer-events-none': uploading }"
     >
       <input
